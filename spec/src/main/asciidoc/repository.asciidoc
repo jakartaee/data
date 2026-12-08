@@ -957,6 +957,9 @@ When a repository method is called with a null value as an argument to one of it
 
 NOTE: The behavior of a query method when the method is called with a null argument is not defined by this specification, and is not portable between Jakarta Data providers.
 
+=== Execution of repository methods
+
+For query methods, the Jakarta Data provider must complete all access to the data store needed to obtain the matching entities or entity attributes, except those lazily fetched per the programming model for entity classes, prior to the successful return of a repository method (or completion of its completion stage, if asynchronous). An exception to this is repository methods returning `Stream`, in which case the Jakarta Data provider is permitted to fetch from the data store as the `Stream` is consumed.
 
 === Asynchronous repositories
 
