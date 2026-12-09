@@ -25,6 +25,18 @@ Challenges will be tracked via the {ExistingChallenges}[issues section] of the {
 As a shortcut through the challenge process mentioned in the *Jakarta EE TCK Process {TCKProcess}* you can click {RequestChallenge}[here], 
 though it is recommended that you read through the challenge process to understand it in detail.
 
+This specification allows for lazy consensus as a resolution path for TCK test challenges as described in the Jakarta EE TCK Process Guide. 
+For this specification, test challenges will be deemed accepted 14 days from the date the test challenge issue is last commented on by a specification team committer, or 14 days from the date of filing if no comments are made by a specification team committer.
+If any specification team member determines that the challenge requires review it should be marked with the tag `challenge-review` and it will be resolved under the 'Active Resolution' process as described in the Jakarta EE TCK Process guide. 
+Generally, once a conversation occurs with a member of the committer team, the filer should consider that the challenge will follow the Active Resolution process.
+
+In the event a challenge is approved under lazy consensus, any vendor implementation Compatibility Certification Request (CCR) that uses this challenge must include the issue ID along with the TCK details and test reporting statistics for this specification, regardless if the CCR is filed to this specification project issue tracker, or it is filed for any other specification project issue tracker. 
+Failure to include this issue reference could result in CCR approval delay.
+
+Once a TCK revision that includes the resolution of this challenge is released it is no longer necessary to include any additional reference in your CCR.
+
+This specification team tries to track issues as they are filed but feel free to reach out to us via  data-dev@eclipse.org. If that fails, you may escalate your issue to the Jakarta EE Platform Committer list jakartaee-platform-dev@eclipse.org. 
+
 === Successful Challenges
 
 The following tests are exempt from TCK testing due to challenges:
