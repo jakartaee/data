@@ -22,7 +22,7 @@
 :license: Eclipse Foundation Technology Compatibility Kit License
 :licenseURL: https://www.eclipse.org/legal/tck.php
 
-:TCKProcess: 1.4.1
+:TCKProcess: 1.4.2
 :TCKProcessDoc: https://jakarta.ee/committees/specification/tckprocess
 
 :last-update-label!:

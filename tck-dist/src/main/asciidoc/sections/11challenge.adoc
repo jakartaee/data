@@ -25,6 +25,16 @@ Challenges will be tracked via the {ExistingChallenges}[issues section] of the {
 As a shortcut through the challenge process mentioned in the *Jakarta EE TCK Process {TCKProcess}* you can click {RequestChallenge}[here], 
 though it is recommended that you read through the challenge process to understand it in detail.
 
+=== Challenge Resolution
+
+This specification requires that all test challenges follow the "Active Resolution" process as described in the *Jakarta EE TCK Process {TCKProcess}* Guide.
+Please file your challenge in conformance with "Filing a Challenge" requirements in the TCK Process Guide.
+This team will attempt to take timely action but remember, we are volunteers. 
+
+We try to track issues as they are filed but feel free to reach out to us via {email}.
+If that fails, you may escalate your issue to the Jakarta EE Platform Committer list jakartaee-platform-dev@eclipse.org.
+If it is necessary to escalate further, you may request action following the Grievance process as described in the Eclipse Development Process, Handbook under Grievance Handling.
+
 === Successful Challenges
 
 The following tests are exempt from TCK testing due to challenges:
