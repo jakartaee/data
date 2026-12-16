@@ -110,9 +110,10 @@ public class Restrict {
      *                      Order.by(sorts));
      * }
      *
-     * <p>An empty list of restrictions is considered to be satisfied
-     * and provides no additional filtering to the query represented
-     * by the repository method.
+     * <p>An empty list of restrictions results in a
+     * {@link CompositeRestriction.Type#ALL} restriction that is satisfied
+     * and provides no additional filtering to the query represented by the
+     * repository method.
      *
      * @param <T>          entity type.
      * @param restrictions zero or more restrictions obtained from a method of
@@ -196,24 +197,38 @@ public class Restrict {
      * }
      *
      * <p>The example method above requires the book's title to always match
-     * and the book to either be priced under $15 or have a hard cover.</p>
+     * and the book to either be priced under $15 or have a hard cover.
+     *
+     * <p>An empty list of restrictions results in a
+     * {@link CompositeRestriction.Type#ANY} restriction that is unsatisfied.
      *
      * @param <T>          entity type.
-     * @param restrictions one or more restrictions obtained from a method of
+     * @param restrictions restrictions obtained from a method of
      *                     {@code Restrict} or from a static metamodel
      *                     {@link Attribute} subtype.
      * @return the composite restriction
      * @throws IllegalArgumentException if the supplied restrictions array is
-     *                                  empty or {@code null}.
+     *                                  {@code null}
      * @throws NullPointerException     if the supplied restrictions array
-     *                                  includes a {@code null} value.
+     *                                  includes a {@code null} value
      */
     @Nonnull
     public static <T> Restriction<T>any(
             @Nonnull List<? extends Restriction<? super T>> restrictions) {
-        return new CompositeRestrictionRecord<T>(
-                CompositeRestriction.Type.ANY,
-                List.copyOf(restrictions));
+        if (restrictions == null) {
+            throw new IllegalArgumentException(
+                    Messages.get("001.arg.required", "restrictions"));
+        }
+
+        if (restrictions.isEmpty()) {
+            @SuppressWarnings("unchecked")
+            Restriction<T> unmatchable = (Restriction<T>) Unmatchable.INSTANCE;
+            return unmatchable;
+        } else {
+            return new CompositeRestrictionRecord<>(
+                    CompositeRestriction.Type.ANY,
+                    List.copyOf(restrictions));
+        }
     }
 
     /**

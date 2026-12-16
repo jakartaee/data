@@ -158,13 +158,27 @@ class CompositeRestrictionRecordTest {
 
     @Test
     @DisplayName("""
-            Must throw an exception when a composite ANY restriction is
-            created without supplying any restrictions
+            A composite ANY restriction can be created from an empty
+            list of restrictions. This is a valid pattern and indicates
+            an unsatisfied composite restriction because the list does
+            not contain at least one restriction that matches.
             """)
-    void shouldFailIfEmptyAnyRestriction() {
-        assertThatThrownBy(() -> Restrict.any(List.of()))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("The restrictions list cannot be empty");
+    void shouldCreateEmptyAnyRestriction() {
+        CompositeRestriction<?> any =
+                (CompositeRestriction<?>) Restrict.any(List.of());
+
+        SoftAssertions.assertSoftly(soft -> {
+            soft.assertThat(any.restrictions())
+                .isEmpty();
+            soft.assertThat(any.isNegated())
+                .isFalse();
+            soft.assertThat(any.negate())
+                .isEqualTo(Restrict.unrestricted());
+            soft.assertThat(any.type())
+                .isEqualTo(CompositeRestriction.Type.ANY);
+            soft.assertThat(any)
+                .isEqualTo(Restrict.unrestricted().negate());
+        });
     }
 
     @Test

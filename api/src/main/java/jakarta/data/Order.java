@@ -116,7 +116,7 @@ public class Order<T> implements Iterable<Sort<? super T>> {
      * <p>An empty list indicates that sorting is not requested, which is
      * valid for some repository methods. However, note that any repository
      * method that performs {@linkplain jakarta.data.page pagination}
-     * requires sorting that deterministcally orders query results.
+     * requires sorting that deterministically orders query results.
      *
      * @param <T>   entity class of the attributes that are used as sort
      *              criteria.
