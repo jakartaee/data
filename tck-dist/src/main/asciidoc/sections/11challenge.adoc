@@ -29,7 +29,7 @@ though it is recommended that you read through the challenge process to understa
 
 This specification requires that all test challenges follow the "Active Resolution" process as described in the *Jakarta EE TCK Process {TCKProcess}* Guide.
 Please file your challenge in conformance with "Filing a Challenge" requirements in the TCK Process Guide.
-This team will attempt to take timely action but remember, we are volunteers. 
+This team will attempt to take timely action, but remember, we are volunteers.
 
 We try to track issues as they are filed but feel free to reach out to us via {email}.
 If that fails, you may escalate your issue to the Jakarta EE Platform Committer list jakartaee-platform-dev@eclipse.org.
