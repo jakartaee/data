@@ -959,7 +959,12 @@ NOTE: The behavior of a query method when the method is called with a null argum
 
 === Execution of repository methods
 
-For query methods, the Jakarta Data provider must complete all access to the data store needed to obtain the matching entities or entity attributes, except those lazily fetched per the programming model for entity classes, prior to the successful return of a repository method (or completion of its completion stage, if asynchronous). An exception to this is repository methods returning `Stream`, in which case the Jakarta Data provider is permitted to fetch from the data store as the `Stream` is consumed.
+For query methods, the Jakarta Data provider must complete all access to the data store prior to the return of a repository method, except for the following cases:
+
+- When a query method returns `Stream`, the Jakarta Data provider is permitted to fetch from the data store as the `Stream` is consumed.
+- When a query method returns `Page` or `CursoredPage`, the Jakarta Data provider is permitted to defer the computation of totals until the `totalElements` or `totalPages` method is invoked.
+- When the programming model for entity classes defines that an entity attribute can be lazily fetched, the Jakarta Data provider is permitted to defer access to the data store until the entity attribute is accessed.
+- When the query method is declared to be an <<Asynchronous repositories,asynchronous repository method>>, access to the data store can occur after the return of the method, but prior to the completion of the completion stage (if any) that is associated with the method.
 
 === Asynchronous repositories
 
