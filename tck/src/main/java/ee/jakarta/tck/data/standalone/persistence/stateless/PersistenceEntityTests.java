@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023,2024 Contributors to the Eclipse Foundation
+ * Copyright (c) 2023,2026 Contributors to the Eclipse Foundation
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License v. 2.0, which is available at
@@ -39,11 +39,14 @@ import ee.jakarta.tck.data.framework.junit.anno.Persistence;
 import ee.jakarta.tck.data.framework.junit.anno.Standalone;
 import ee.jakarta.tck.data.standalone.persistence.Product;
 import ee.jakarta.tck.data.standalone.persistence.Product.Department;
-
+import ee.jakarta.tck.data.standalone.persistence._Product;
 import jakarta.data.Order;
 import jakarta.data.Sort;
+import jakarta.data.constraint.Between;
 import jakarta.data.exceptions.EntityExistsException;
 import jakarta.data.exceptions.OptimisticLockingFailureException;
+import jakarta.data.page.Page;
+import jakarta.data.page.PageRequest;
 import jakarta.inject.Inject;
 
 /**
@@ -56,11 +59,17 @@ public class PersistenceEntityTests {
 
     @Deployment
     public static WebArchive createDeployment() {
-        return ShrinkWrap.create(WebArchive.class).addClasses(Product.class, Catalog.class);
+        return ShrinkWrap.create(WebArchive.class)
+                         .addClasses(Product.class,
+                                     Catalog.class,
+                                     Merchandise.class);
     }
 
     @Inject
     Catalog catalog;
+
+    @Inject
+    Merchandise merchandise;
 
     @Assertion(id = "133", strategy = "Use a repository method that obtains the Entity Manager.")
     public void testEntityManager() {
@@ -238,6 +247,61 @@ public class PersistenceEntityTests {
                         .collect(Collectors.toList()));
 
         assertEquals(4L, catalog.deleteByProductNumLike("TEST-PROD-%"));
+    }
+
+    @Assertion(id = "1649", strategy = """
+            Obtain a Page of results within a transaction that is
+            started and committed by @Transactional. Access the content
+            of the Page outside of the transaction.""")
+    public void testPageUsableOutsideOfTransactional() {
+        catalog.deleteByProductNumLike("TEST-PROD-%");
+
+        merchandise.save(Product.of("stud finder", 24.99, "TEST-PROD-20",
+                         Department.TOOLS));
+        merchandise.save(Product.of("embroidery hoop", 3.49, "TEST-PROD-21",
+                         Department.CRAFTS));
+        merchandise.save(Product.of("nightstand", 89.00, "TEST-PROD-22",
+                         Department.FURNITURE));
+        merchandise.save(Product.of("bathrobe", 39.95, "TEST-PROD-23",
+                         Department.CLOTHING));
+        merchandise.save(Product.of("bar stool", 54.50, "TEST-PROD-24",
+                         Department.FURNITURE));
+        merchandise.save(Product.of("olive oil", 8.79, "TEST-PROD-25",
+                         Department.GROCERY));
+        merchandise.save(Product.of("desk organizer", 12.99, "TEST-PROD-26",
+                         Department.OFFICE));
+        merchandise.save(Product.of("ottoman", 64.25, "TEST-PROD-27",
+                         Department.FURNITURE));
+        merchandise.save(Product.of("utility knife", 6.49, "TEST-PROD-28",
+                         Department.TOOLS));
+
+        Page<Product> page1 = merchandise.withIds(Between.bounds("TEST-PROD-21",
+                                                                 "TEST-PROD-29"),
+                                                  Order.by(_Product.name.asc()),
+                                                  PageRequest.ofSize(5));
+
+        assertEquals(List.of("bar stool",
+                             "bathrobe",
+                             "desk organizer",
+                             "embroidery hoop",
+                             "nightstand"),
+                     page1.stream()
+                          .map(Product::getName)
+                          .toList());
+
+        Page<Product> page2 = merchandise.withIds(Between.bounds("TEST-PROD-21",
+                                                  "TEST-PROD-29"),
+                                                  Order.by(_Product.name.asc()),
+                                                  page1.nextPageRequest());
+
+        assertEquals(List.of("olive oil",
+                             "ottoman",
+                             "utility knife"),
+                     page2.stream()
+                          .map(Product::getName)
+                          .toList());
+
+        assertEquals(9L, catalog.deleteByProductNumLike("TEST-PROD-%"));
     }
 
     @Assertion(id = "133", strategy = "Use a repository method that is annotated with Query and includes JPQL with named parameters.")
